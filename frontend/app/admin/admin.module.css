@@ -1,0 +1,185 @@
+.admin, .login {
+  --primary-text: 17px;
+  --secondary-text: 14px;
+  --badge-text: 12px;
+  font-size: var(--primary-text);
+  line-height: 23px;
+}
+.admin [role=status], .login [role=status] {
+  font-size: var(--secondary-text);
+  line-height: 18px;
+}
+.brand { display: block; width: fit-content; margin-inline: auto }
+.admin {
+  box-sizing: border-box;
+  width: min(100%, 980px);
+  height: 100vh;
+  height: 100dvh;
+  margin: auto;
+  padding: max(12px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+.admin header { margin-bottom: clamp(24px, 7vh, 76px) }
+.admin button, .login button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  width: auto;
+  height: 44px;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  font: var(--secondary-text)/18px Univers, sans-serif;
+}
+.admin button svg, .tools label svg { width: 18px; height: 18px; flex-shrink: 0 }
+.admin button:disabled { color: #363e4b; cursor: default }
+.admin :focus-visible, .login :focus-visible { outline: 2px solid #c6f650; outline-offset: 2px }
+.admin input, .login input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: #edf8fe;
+  caret-color: #c6f650;
+  border: 0;
+  cursor: text;
+  touch-action: auto;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.admin input::placeholder, .login input::placeholder { color: #363e4b; opacity: 1 }
+.admin input:focus, .login input:focus { outline: none }
+.field, .tools, .tools label, .heading, .summary, .admin footer, .row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.field, .tools {
+  position: relative;
+  padding-bottom: 6px;
+}
+.field::after, .tools::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: #363e4b;
+  border-radius: 2px;
+}
+.field:focus-within::after, .tools:focus-within::after { background: #edf8fe }
+.field { margin: 18px 0 11px }
+
+.login [role=status] { min-height: 44px; color: #edf8fe }
+.heading > span { margin-right: auto }
+.summary { justify-content: space-between; margin: 12px 0 6px }
+.summary span, .admin small, .admin time, .grip span, .note {
+  font: var(--secondary-text)/18px Univers, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.tools label { flex: 1; min-width: 0; gap: 8px }
+.tools label:focus-within { color: #edf8fe }
+.note { padding: 12px 0 }
+.admin .jump { height: 22px; border-bottom: 1px dotted currentColor }
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #363e4b black;
+}
+.row { padding: 13px 0; border-bottom: 1px solid #191919 }
+.row:last-child { border-bottom: 0 }
+.row[data-drag=true] { opacity: .5 }
+.row[data-target=true] { box-shadow: inset 0 2px #c6f650 }
+.admin .grip {
+  min-width: 44px;
+  justify-content: start;
+  color: #363e4b;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.admin .grip:hover, .admin .grip:focus-visible { color: #c6f650 }
+.song { flex: 1; min-width: 0 }
+.song h2, .song p { white-space: normal; overflow-wrap: anywhere }
+.song em { color: #db4670; font: var(--badge-text)/18px Univers, sans-serif }
+.row time { flex: 0 0 110px }
+.live, .next, .admin .queue { width: 72px; display: flex; justify-content: flex-end }
+.next { color: #c6f650; font: var(--secondary-text)/18px Univers, sans-serif }
+.admin footer { padding-top: 10px; border-top: 1px solid #363e4b }
+.admin [role=status] { flex: 1; margin: 0; color: #edf8fe }
+
+.admin .primary svg { width: 22px; height: 22px }
+.metadataWorkspace { display: grid; grid-template-columns: minmax(200px, .9fr) minmax(240px, 1fr) minmax(240px, 1fr); gap: 20px; flex: 1; min-height: 0 }
+.metadataList, .metadataDetail { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 12px }
+.metadataList { overflow: hidden }
+.metadataSearch { display: flex; align-items: center; gap: 8px; color: #363e4b; padding-bottom: 6px; border-bottom: 1px solid #363e4b }
+.metadataSearch input { height: 34px }
+.metadataSongs { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #363e4b black }
+.metadataSongs button { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: 100%; height: auto; min-height: 52px; padding: 7px 9px; border-bottom: 1px solid #191919; text-align: left; gap: 0 }
+.metadataSongs button[aria-pressed=true] { background: #171717; box-shadow: inset 2px 0 #c6f650 }
+.metadataSongs strong, .metadataSongs span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.metadataSongs span { color: #8694a4; font-size: var(--secondary-text) }
+.metadataDetail { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #363e4b transparent }
+.metadataForm { display: grid; gap: 10px }
+.metadataForm label { display: grid; gap: 2px; color: #a9b8c7; font-size: var(--secondary-text) }
+.metadataForm input { height: 32px; border-bottom: 1px solid #363e4b }
+.metadataForm .primary { justify-self: start; margin-top: 6px; background: #c6f650; color: #000; padding: 0 12px }
+.metadataForm .primary:disabled { opacity: .5; color: #000 }
+.playerPreview { min-width: 0; align-self: start; border: 1px solid #363e4b; padding: 12px }
+.previewArt { position: relative; width: min(100%, 180px); aspect-ratio: 1; margin: 0 auto 12px; overflow: hidden; border-radius: 50%; border: 2px solid #8694a4; background: #000 }
+.previewArt img { width: 100%; height: 100%; object-fit: cover }
+.previewChannel { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px }
+.previewTrack { display: flex; flex-direction: column; min-width: 0; margin-bottom: 12px }
+.previewTrack strong, .previewTrack span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.previewTrack strong { color: #edf8fe }
+.previewTrack span { color: #72808f }
+.previewProgress { height: 4px; border-radius: 2px; background: #363e4b }
+.previewProgress i { display: block; width: 58%; height: 100%; background: #edf8fe; border-radius: inherit }
+.previewTimes { display: flex; justify-content: space-between; margin-top: 5px; color: #72808f; font-size: var(--secondary-text) }
+
+@media (max-width: 600px) {
+  .admin header { margin-bottom: 18px }
+  .heading, .tools, .admin footer { gap: 12px }
+  .row { gap: 8px }
+  .admin .grip { flex-direction: column; min-width: 30px; justify-content: center; gap: 2px }
+  .live, .next, .admin .queue { width: 64px }
+  .row time { flex-basis: 70px }
+  .metadataWorkspace { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 10px }
+  .metadataForm { gap: 7px }
+  .metadataForm label { font-size: 12px }
+  .metadataForm input { height: 30px; font-size: 14px }
+  .previewArt { width: min(100%, 130px) }
+}
+@media (max-width: 760px) {
+  .metadataWorkspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .metadataList { grid-column: 1 / -1; max-height: 28vh; }
+  .metadataDetail { grid-column: 1; }
+  .playerPreview { grid-column: 2; }
+}
+@media (max-width: 520px) {
+  .metadataWorkspace { display: flex; flex-direction: column; overflow-y: auto; }
+  .metadataList { max-height: 24vh; flex: none; }
+  .metadataDetail, .playerPreview { flex: none; }
+  .metadataDetail { overflow: visible; }
+  .playerPreview { width: 100%; box-sizing: border-box; }
+}
+@media (max-height: 520px) {
+  .admin header { margin-bottom: 4px }
+  .summary { margin: 0 }
+  .note { padding: 4px 0 }
+  .admin footer { padding-top: 0 }
+}
+@media (max-width: 360px) {
+  .heading button svg, .tools button svg { display: none }
+  .admin .grip { min-width: 24px }
+}

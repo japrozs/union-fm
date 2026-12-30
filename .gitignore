@@ -1,0 +1,42 @@
+# Dependencies and package manager caches
+node_modules/
+.pnpm-store/
+.npm/
+
+# Next.js, TypeScript and test output
+.next/
+out/
+dist/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local tooling and deployment state
+.wrangler/
+.vercel/
+.verify/
+.turbo/
+.cache/
+
+# Local credentials and development certificates
+.env
+.env.*
+!.env.example
+!.env.*.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+certificates/
+*.pem
+*.key
+*.cer
+*.p12
+*.pfx
+
+# Local station media and generated R2 manifest
+*.mp3
+/library.json
+
+# Logs and macOS metadata
+*.log
+.DS_Store

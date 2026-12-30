@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 1700" width="100" height="1700" shape-rendering="crispEdges">
+  <!-- 17 frames of a 4x4 Bayer dissolve, from solid to transparent. -->
+  <pattern id="p0" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1z"/></pattern>
+  <rect y="0" width="100" height="100" fill="url(#p0)"/>
+  <pattern id="p1" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1z"/></pattern>
+  <rect y="100" width="100" height="100" fill="url(#p1)"/>
+  <pattern id="p2" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1z"/></pattern>
+  <rect y="200" width="100" height="100" fill="url(#p2)"/>
+  <pattern id="p3" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M1 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1z"/></pattern>
+  <rect y="300" width="100" height="100" fill="url(#p3)"/>
+  <pattern id="p4" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M1 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1z"/></pattern>
+  <rect y="400" width="100" height="100" fill="url(#p4)"/>
+  <pattern id="p5" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M1 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1z"/></pattern>
+  <rect y="500" width="100" height="100" fill="url(#p5)"/>
+  <pattern id="p6" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M1 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1z"/></pattern>
+  <rect y="600" width="100" height="100" fill="url(#p6)"/>
+  <pattern id="p7" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M1 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1z"/></pattern>
+  <rect y="700" width="100" height="100" fill="url(#p7)"/>
+  <pattern id="p8" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M1 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1z"/></pattern>
+  <rect y="800" width="100" height="100" fill="url(#p8)"/>
+  <pattern id="p9" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M3 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1z"/></pattern>
+  <rect y="900" width="100" height="100" fill="url(#p9)"/>
+  <pattern id="p10" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M3 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM1 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1z"/></pattern>
+  <rect y="1000" width="100" height="100" fill="url(#p10)"/>
+  <pattern id="p11" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M0 1h1v1h-1zM2 1h1v1h-1zM1 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1z"/></pattern>
+  <rect y="1100" width="100" height="100" fill="url(#p11)"/>
+  <pattern id="p12" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M0 1h1v1h-1zM2 1h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1z"/></pattern>
+  <rect y="1200" width="100" height="100" fill="url(#p12)"/>
+  <pattern id="p13" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M2 1h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1z"/></pattern>
+  <rect y="1300" width="100" height="100" fill="url(#p13)"/>
+  <pattern id="p14" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M2 1h1v1h-1zM0 3h1v1h-1z"/></pattern>
+  <rect y="1400" width="100" height="100" fill="url(#p14)"/>
+  <pattern id="p15" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M0 3h1v1h-1z"/></pattern>
+  <rect y="1500" width="100" height="100" fill="url(#p15)"/>
+</svg>
