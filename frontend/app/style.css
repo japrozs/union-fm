@@ -170,7 +170,7 @@ input::-moz-range-thumb { background: #edf8fe; width: var(--thumb); height: var(
 [role=status] { min-height: 22px; font-size: 16px; overflow-wrap: anywhere; margin-left: 1px }
 [role=status] a { text-decoration: none }
 [role=status] a svg { vertical-align: -0.06em; margin-right: 2px }
-[role=status] a span { border-bottom: 1px dotted currentColor }
+[role=status] a span { border-bottom: 1px dotted currentColor; font-family: Courier, "Courier New", monospace }
 a:hover, button:hover { color: #c6f650 }
 
 @media (max-width: 600px), (pointer: coarse) and (max-height: 500px) {
@@ -260,7 +260,9 @@ main { -webkit-user-select: none; user-select: none }
   overflow-y: auto;
   scrollbar-width: none;
 }
+.skyline-frame { position: relative; display: block; width: 100%; }
 .skyline { display: block; width: 100%; aspect-ratio: 318 / 91; object-fit: cover; object-position: 50% 53.3%; border-bottom: 1px solid var(--rule) }
+.skyline-time { position: absolute; top: 10px; left: 50%; z-index: 1; padding: 4px 6px; transform: translateX(-50%); background: rgb(0 0 0 / 90%); color: #fff; font: 400 12px/1 Courier, "Courier New", monospace; letter-spacing: .02em; white-space: nowrap; pointer-events: none }
 .station .art {
   width: 100%;
   aspect-ratio: auto;
@@ -293,7 +295,7 @@ main { -webkit-user-select: none; user-select: none }
     linear-gradient(to bottom left, transparent calc(50% - .5px), var(--rule) 50%, transparent calc(50% + .5px));
 }
 .strip {
-  background: #edf8fe;
+  background: #c6ff00;
   color: #000;
   font: 700 14px/16px Courier, "Courier New", monospace;
   padding-block: 1.5px;
@@ -327,7 +329,7 @@ main { -webkit-user-select: none; user-select: none }
 .chat-welcome div + div { margin-top: 1.2em }
 .chat-message { padding: 3px 2px; line-height: 1.4; overflow-wrap: anywhere }
 .composer small { color: #a9b8c7; font-size: 12px }
-.composer { position: relative; background: black; padding: 10px 4px 0 }
+.composer { position: relative; background: #000; padding: 10px 4px 0 }
 .composer label, .composer .row { display: flex; align-items: center; border-bottom: 1px solid var(--rule) }
 .composer label input { height: 36px }
 .composer > .row button { height: 36px }

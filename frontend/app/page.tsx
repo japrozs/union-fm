@@ -55,6 +55,25 @@ function DiscArtwork({ artwork }: { artwork?: string }) {
   );
 }
 
+function AtlantaTime() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    });
+    const update = () => setTime(formatter.format(new Date()));
+    update();
+    const interval = window.setInterval(update, 30_000);
+    return () => window.clearInterval(interval);
+  }, []);
+  return <span className="skyline-time" aria-label={time ? `Atlanta time ${time}` : "Atlanta time"}>
+    {time ? `${time} – ATLANTA` : "––:–– – ATLANTA"}
+  </span>;
+}
+
 const clock = (ms: number) =>
   [Math.floor(ms / 60000), Math.floor(ms / 1000) % 60]
     .map((n) => String(n).padStart(2, "0"))
@@ -155,7 +174,10 @@ export default function Home() {
         <ChatPreview />
       </aside>
       <section className="player" aria-label="Radio player">
-        <img className="skyline" src="/img/skyline.jpg" alt="" />
+        <div className="skyline-frame">
+          <img className="skyline" src="/img/skyline.jpg" alt="" />
+          <AtlantaTime />
+        </div>
         <div className="art">
           <div className={on && status === "Listening" ? "disc playing" : "disc"}>
             <div className="disc-rotator">
