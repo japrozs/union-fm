@@ -267,7 +267,10 @@ export default function Home() {
         </div>
         <section className="advertisement">
           <h2 className="strip"><span>[ </span>advertisement<span> ]</span></h2>
-          <img src="/img/ad.png" alt="" />
+          <a href="https://xyz.japroz.me" target="_blank" rel="noopener noreferrer"
+            aria-label="Visit xyz.japroz.me">
+            <img src="/img/ad.png" alt="" />
+          </a>
         </section>
       </aside>
     </main>
