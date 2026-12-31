@@ -7,7 +7,7 @@ const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const tableUrl = projectUrl ? `${projectUrl}/rest/v1/chat_messages` : "";
 
 export type ChatAttachment =
-	| { type: "gif"; src: string; label: string }
+	| { type: "gif"; src: string; label: string; format?: "mp4" }
 	| { type: "sticker"; label: string };
 
 export type ChatMessage = {
@@ -44,8 +44,10 @@ function headers(extra?: HeadersInit): Headers {
 function toAttachment(value: unknown): ChatAttachment | undefined {
 	if (!value || typeof value !== "object") return undefined;
 	const item = value as Record<string, unknown>;
-	if (item.type === "gif" && typeof item.src === "string" && typeof item.label === "string")
-		return { type: "gif", src: item.src, label: item.label };
+	if (item.type === "gif" && typeof item.src === "string" && typeof item.label === "string") {
+		const format = item.format === "mp4" || /\.mp4(?:[?#]|$)/i.test(item.src) ? "mp4" : undefined;
+		return { type: "gif", src: item.src, label: item.label, ...(format ? { format } : {}) };
+	}
 	if (item.type === "sticker" && typeof item.label === "string")
 		return { type: "sticker", label: item.label };
 	return undefined;

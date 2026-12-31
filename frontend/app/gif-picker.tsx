@@ -1,17 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiSearch } from "react-icons/fi";
 
 const key = process.env.NEXT_PUBLIC_GIPHY_API_KEY;
+
+export function LoopingVideo({ src, label, className }: { src: string; label: string; className: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (!("IntersectionObserver" in window)) {
+      void video.play().catch(() => {});
+      return () => video.pause();
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) void video.play().catch(() => {});
+      else video.pause();
+    }, { rootMargin: "32px", threshold: 0.05 });
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
+  }, []);
+
+  return <video ref={ref} className={className} src={src} aria-label={label}
+    muted loop playsInline preload="none" />;
+}
+
 type Result = {
   id: string;
   title: string;
   alt_text?: string;
-  images: { fixed_width: { url: string }; fixed_width_small: { url: string } };
+  images: { fixed_width: { url: string; mp4?: string }; fixed_width_small: { url: string; mp4?: string } };
 };
 
-export function GifPicker({ choose }: { choose: (src: string, label: string) => void }) {
+export function GifPicker({ choose }: { choose: (src: string, label: string, format?: "mp4") => void }) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Result[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -69,8 +95,12 @@ export function GifPicker({ choose }: { choose: (src: string, label: string) => 
     <div className="choices gif">
       {key && status === "ready" && results.map(item => {
         const label = item.alt_text || item.title || "GIPHY GIF";
-        return <button type="button" key={item.id} onClick={() => choose(item.images.fixed_width.url, label)}>
-          <img className="chat-gif" loading="lazy" src={item.images.fixed_width_small.url} alt={label} />
+        const preview = item.images.fixed_width_small.mp4;
+        const video = item.images.fixed_width.mp4;
+        return <button type="button" key={item.id} onClick={() =>
+          choose(video || item.images.fixed_width.url, label, video ? "mp4" : undefined)}>
+          {preview ? <LoopingVideo className="chat-gif" src={preview} label={label} /> :
+            <img className="chat-gif" loading="lazy" src={item.images.fixed_width_small.url} alt={label} />}
         </button>;
       })}
     </div>

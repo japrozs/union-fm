@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { HiArrowRight, HiOutlineAtSymbol, HiOutlineGif } from "react-icons/hi2";
 import { FiSmile, FiUpload, FiX } from "react-icons/fi";
 import { LuSticker } from "react-icons/lu";
-import { GifPicker } from "./gif-picker";
+import { GifPicker, LoopingVideo } from "./gif-picker";
 import { formatChat, linkUrl, type Inline } from "../../shared/chat-format";
 import {
 	chatIsConfigured,
@@ -100,6 +100,16 @@ function renderText(parts: Inline[]): ReactNode {
 				</a>
 			);
 		if (part.type === "code") return <code key={index}>{part.text}</code>;
+		if (part.type === "emote" && part.name === "pepe")
+			return (
+				<img
+					className="chat-pepe-emote"
+					key={index}
+					src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmJ6aGdnaDVseXFkMW00MW1hejBjdzZoeHNtZmZkOWs3a3ZwNXRvNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/68587FS8yk15nAkCu9/giphy.gif"
+					alt="Pepe the Frog"
+					title=":pepe:"
+				/>
+			);
 		if (part.type === "emote")
 			return part.sticker ? (
 				<span className="chat-inline-sticker" key={index} title={`:${part.name}:`}>
@@ -115,9 +125,12 @@ function renderText(parts: Inline[]): ReactNode {
 	});
 }
 
-function Media({ item }: { item: Attachment }) {
+function Media({ item, inline = false }: { item: Attachment; inline?: boolean }) {
+	const className = inline ? "chat-gif chat-gif-inline" : "chat-gif";
 	return item.type === "gif" ? (
-		<img className="chat-gif" src={item.src} alt={item.label} />
+		item.format === "mp4" || /\.mp4(?:[?#]|$)/i.test(item.src) ? (
+			<LoopingVideo className={className} src={item.src} label={item.label} />
+		) : <img className={className} src={item.src} alt={item.label} />
 	) : (
 		<span
 			className="chat-sticker"
@@ -290,19 +303,24 @@ export function ChatPreview() {
 						Protip: You can send emotes like: /me does a thing
 					</div>
 				</div>
-				{messages.map(
-					({ id, name, color, action, text, attachment }) => (
+				{messages.map(({ id, name, color, action, text, attachment }) => {
+					const hasText = text.length > 0;
+					return (
 						<div className="chat-message" key={id}>
-							<strong style={{ color }}>{name}</strong>
-							{action ? (
-								<em style={{ color }}> {renderText(text)}</em>
-							) : (
-								<>: {renderText(text)}</>
-							)}
-							{attachment && <Media item={attachment} />}
+							{attachment && !hasText ? (
+								<span className="chat-message-media-only"><strong style={{ color }}>{name}</strong><Media item={attachment} inline /></span>
+							) : <>
+								<strong style={{ color }}>{name}</strong>
+								{hasText && (action ? (
+									<em style={{ color }}> {renderText(text)}</em>
+								) : (
+									<>: {renderText(text)}</>
+								))}
+								{attachment && <Media item={attachment} />}
+							</>}
 						</div>
-					),
-				)}
+					);
+				})}
 			</div>
 			<form
 				className="composer"
@@ -406,8 +424,8 @@ export function ChatPreview() {
 							</div>
 						) : panel === "gif" ? (
 							<GifPicker
-								choose={(src, label) =>
-									attach({ type: "gif", src, label })
+				choose={(src, label, format) =>
+					attach({ type: "gif", src, label, format })
 								}
 							/>
 						) : (

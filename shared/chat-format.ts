@@ -17,7 +17,7 @@ export function linkUrl(input: string) {
 
 const marks = { "**": "strong", "__": "u", "~~": "s", "*": "em", "_": "em" } as const;
 const emotes: Record<string, { value: string; sticker?: boolean }> = {
-  pepe: { value: "🐸" },
+  pepe: { value: "PEPE", sticker: true },
   frog: { value: "🐸" },
   pog: { value: "🤯" },
   heart: { value: "❤️" },
