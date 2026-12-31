@@ -7,6 +7,7 @@ import {
 } from "@aws-sdk/client-s3";
 import { parseBuffer, selectCover } from "music-metadata";
 import sharp from "sharp";
+import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { enrich } from "./metadata.ts";
 import { reconcile } from "./library.ts";
@@ -30,6 +31,24 @@ const client = new S3Client({
 });
 const Bucket = "union-fm",
   Key = "library.json";
+function submittedByArg() {
+  const args = process.argv.slice(2);
+  const option = args.find((arg) => arg === "--submitted-by" || arg.startsWith("--submitted-by="));
+  if (!option) return undefined;
+  const raw = option.includes("=") ? option.slice(option.indexOf("=") + 1) : args[args.indexOf(option) + 1];
+  if (!raw || raw.startsWith("--")) throw Error("Use --submitted-by <Instagram handle or profile URL>.");
+  let handle = raw.trim().replace(/^@/, "");
+  if (/^https?:\/\//i.test(handle)) {
+    const url = new URL(handle);
+    if (!/^(www\.)?instagram\.com$/i.test(url.hostname))
+      throw Error("The submitted-by URL must be an Instagram profile link.");
+    handle = url.pathname.split("/").filter(Boolean)[0] || "";
+  }
+  if (!/^[a-z0-9_][a-z0-9._]{0,29}$/i.test(handle))
+    throw Error("Use a valid Instagram handle or profile URL for --submitted-by.");
+  return handle;
+}
+const submittedBy = submittedByArg();
 let old: Library | undefined, etag: string | undefined;
 try {
   const result = await client.send(new GetObjectCommand({ Bucket, Key }));
@@ -81,6 +100,11 @@ const library: Library = await reconcile(old, list(), async ({ key, etag }) => {
     })),
   };
 });
+const knownKeys = new Set(old?.tracks.map((track) => track.key) ?? []);
+if (submittedBy)
+  for (const track of library.tracks)
+    if (!knownKeys.has(track.key)) track.recommendedBy = submittedBy;
+library.version = createHash("sha256").update(JSON.stringify(library.tracks)).digest("hex");
 library.contributors = contributors(library);
 const pageFile = new URL("../frontend/app/page.tsx", import.meta.url);
 const pageSource = await readFile(pageFile, "utf8");

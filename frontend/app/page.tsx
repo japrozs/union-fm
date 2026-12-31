@@ -23,7 +23,7 @@ const editorAlbums: [string, string, string][] = [
   ["No Turning Back", "https://open.spotify.com/album/6oIBwTH7nRFbIOtbewYEAO", "https://m.media-amazon.com/images/I/81lkvij6UwL._AC_UL480_.jpg"],
 ];
 // BEGIN library:sync contributors
-const contributorNames = ["dysleks1k"] as const;
+const contributorNames = ["dysleks1k","ezraadams17"] as const;
 // END library:sync contributors
 const previewContributors = [
   "alex", "mika", "turntablist", "nightshift", "lowkeylola",

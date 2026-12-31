@@ -5,6 +5,7 @@ export type Track = {
   durationMs: number;
   title: string;
   artist: string;
+  recommendedBy?: string;
   album?: string;
   artwork?: string;
 };
