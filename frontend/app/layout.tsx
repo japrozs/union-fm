@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import "./style.css";
 export const metadata = {
   title: "[union fm]",
@@ -6,7 +7,10 @@ export const metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
