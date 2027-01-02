@@ -314,6 +314,7 @@ main { -webkit-user-select: none; user-select: none }
   .advertisement img { filter: grayscale(1); opacity: .4; transition: filter 100ms ease, opacity 100ms ease }
   .advertisement img:hover { filter: grayscale(0); opacity: 1 }
 }
+.info p + p { margin-top: 1em }
 .info p + .strip { margin-top: 30px }
 .contributor-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px }
 .contributor-pill { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--rule); padding: 3px 8px; color: #edf8fe; font: 14px/18px Courier, "Courier New", monospace; text-decoration: none }

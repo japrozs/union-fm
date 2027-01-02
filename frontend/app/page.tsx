@@ -236,7 +236,8 @@ export default function Home() {
       <aside id="station-info" className="side info" aria-label="Project information">
         <div className="info-scroll">
           <h2 className="strip"><span>[ </span>about<span> ]</span></h2>
-          <p>this is a simple project to build my own radio station. i love music to the point where i wanted to have my own radio station. union fm is a place to share the tracks you keep coming back to, find something new, and let the music play without a fixed format.</p>
+          <p>union fm is an independent internet radio station curated by the people of atlanta. no fixed genres, no algorithms, just good music.</p>
+          <p>from atlanta to the world.</p>
           <h2 className="strip"><span>[ </span>contributors<span> ]</span></h2>
           <div className="contributor-pills" aria-label="Song contributors">
             {contributorNames.map(name => (
